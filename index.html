@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隠れミネラル不足診断 - 食育セルフチェック</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Plus Jakarta Sans & Noto Sans JP) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px -2px rgba(65, 80, 60, 0.08), 0 2px 8px -1px rgba(65, 80, 60, 0.04);
+        }
+        .custom-active-tab {
+            border-color: #556b2f;
+            color: #556b2f;
+            background-color: #f4f6f0;
+        }
+    </style>
+</head>
+<body class="bg-[#fcfbf9] text-[#2c3527] min-h-screen">
+
+    <!-- ナビゲーションバー -->
+    <nav class="bg-white border-b border-[#e6e4de] sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-full bg-[#556b2f] flex items-center justify-center text-white text-lg">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-[#6e7868] block leading-none font-semibold">食育セルフチェック</span>
+                    <h1 class="text-base font-bold text-[#1b2218] tracking-tight">隠れミネラル不足診断</h1>
+                </div>
+            </div>
+            <div class="text-xs bg-[#f4f6f0] text-[#556b2f] px-2.5 py-1 rounded-full font-medium border border-[#e2e6db]">
+                シンプル診断版 (スタンドアロン)
+            </div>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- スタート画面 (ウェルカム) -->
+        <div id="welcome-view" class="bg-white rounded-3xl p-6 md:p-10 border border-[#e6e4de] custom-shadow mb-8 transition-all duration-300">
+            <div class="max-w-2xl mx-auto text-center space-y-6">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#f4f6f0] text-[#556b2f] border border-[#e2e6db]">
+                    <i class="fa-solid fa-seedling"></i> 食生活・体質改善アドバイス
+                </span>
+                <h2 class="text-2xl md:text-3.5xl font-bold tracking-tight text-[#1b2218] leading-tight">
+                    自覚のない「なんとなく不調」<br>背後にある【隠れミネラル不足】を可視化
+                </h2>
+                <p class="text-sm md:text-base text-[#5c6655] leading-relaxed">
+                    体内のミネラルは、微量でありながら私たちの生命活動を根本から支える基礎栄養素です。<br>
+                    日々のプチ不調や心の状態、何気ない食習慣から、あなたに不足している可能性のあるミネラルを特定し、食生活のアドバイスをお届けします。
+                </p>
+
+                <!-- 特長グリッド -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-left">
+                    <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#ecebe6]">
+                        <div class="text-xl text-[#556b2f] mb-1.5"><i class="fa-solid fa-cubes"></i></div>
+                        <h4 class="font-bold text-xs md:text-sm text-[#1b2218] mb-1">8大ミネラル網羅</h4>
+                        <p class="text-xs text-[#6e7868] leading-normal">Ca, Mg, K, Fe, Zn, Cu, Mn, Seの不足リスクを科学的・食育の観点から判定。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#ecebe6]">
+                        <div class="text-xl text-[#556b2f] mb-1.5"><i class="fa-solid fa-list-check"></i></div>
+                        <h4 class="font-bold text-xs md:text-sm text-[#1b2218] mb-1">かんたん25問</h4>
+                        <p class="text-xs text-[#6e7868] leading-normal">体・心・日常習慣の3つの切り口から、あてはまる項目をチェックするだけ。</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#faf9f6] border border-[#ecebe6]">
+                        <div class="text-xl text-[#556b2f] mb-1.5"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4 class="font-bold text-xs md:text-sm text-[#1b2218] mb-1">安全・個人情報不要</h4>
+                        <p class="text-xs text-[#6e7868] leading-normal">外部通信やサーバーへの保存は一切なし。安心してお使いいただけます。</p>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button onclick="startDiagnosis()" class="w-full sm:w-auto bg-[#556b2f] hover:bg-[#415224] text-white font-semibold px-10 py-4 rounded-2xl shadow-md transition-all transform hover:-translate-y-0.5 text-base">
+                        ミネラル診断を開始する <i class="fa-solid fa-chevron-right ml-2 text-sm"></i>
+                    </button>
+                    <p class="text-[11px] text-[#8e9888] mt-3">※所要時間は約2〜3分です。診断はスタンドアロンで完結します。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 診断質問画面 (一括タブ切り替え式チェックシート) -->
+        <div id="diagnosis-view" class="hidden bg-white rounded-3xl p-6 md:p-8 border border-[#e6e4de] custom-shadow mb-8 transition-all duration-300">
+            <!-- 進捗ステータス -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6 pb-4 border-b border-[#f0eee7]">
+                <div>
+                    <h3 class="text-lg font-bold text-[#1b2218]">質問チェックシート</h3>
+                    <p class="text-xs text-[#6e7868]">現在の状態や習慣にあてはまるものにすべてチェックを入れてください。</p>
+                </div>
+                <div class="text-xs font-semibold bg-[#faf9f6] border border-[#ecebe6] px-3.5 py-1.5 rounded-xl text-[#5c6655] shrink-0">
+                    現在のチェック数: <span id="check-counter" class="text-lg font-bold text-[#556b2f] ml-1">0</span> / 25
+                </div>
+            </div>
+
+            <!-- カテゴリ切り替えタブ -->
+            <div class="flex border-b border-[#e6e4de] mb-6">
+                <button onclick="switchTab('body')" id="tab-body" class="flex-1 py-3 text-sm font-bold text-center border-b-2 border-transparent text-[#6e7868] hover:text-[#556b2f] transition-all custom-active-tab">
+                    <i class="fa-solid fa-heart-pulse mr-1"></i> 体の不調 <span class="hidden sm:inline">(10問)</span>
+                </button>
+                <button onclick="switchTab('mind')" id="tab-mind" class="flex-1 py-3 text-sm font-bold text-center border-b-2 border-transparent text-[#6e7868] hover:text-[#556b2f] transition-all">
+                    <i class="fa-solid fa-brain mr-1"></i> 心の不調 <span class="hidden sm:inline">(5問)</span>
+                </button>
+                <button onclick="switchTab('lifestyle')" id="tab-lifestyle" class="flex-1 py-3 text-sm font-bold text-center border-b-2 border-transparent text-[#6e7868] hover:text-[#556b2f] transition-all">
+                    <i class="fa-solid fa-utensils mr-1"></i> 食・生活習慣 <span class="hidden sm:inline">(10問)</span>
+                </button>
+            </div>
+
+            <form id="diagnosis-form" onsubmit="event.preventDefault();">
+                <!-- 体の不調（症状項目） -->
+                <div id="content-body" class="space-y-3.5">
+                    <!-- JSにて動的に項目生成 -->
+                </div>
+
+                <!-- 心の不調（精神状態項目） -->
+                <div id="content-mind" class="hidden space-y-3.5">
+                    <!-- JSにて動的に項目生成 -->
+                </div>
+
+                <!-- 食習慣・生活習慣 -->
+                <div id="content-lifestyle" class="hidden space-y-3.5">
+                    <!-- JSにて動的に項目生成 -->
+                </div>
+            </form>
+
+            <!-- フォーム送信・ナビゲーションエリア -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-[#f0eee7]">
+                <div class="text-xs text-[#8e9888] text-center sm:text-left">
+                    <i class="fa-solid fa-circle-info"></i> タブを切り替えてすべての項目を確認・回答できます。
+                </div>
+                <div class="flex gap-3 w-full sm:w-auto">
+                    <button onclick="resetDiagnosis()" class="flex-1 sm:flex-none border border-[#e6e4de] hover:bg-[#faf9f6] text-[#5c6655] font-semibold px-5 py-3 rounded-xl text-sm transition-all">
+                        やり直す
+                    </button>
+                    <button onclick="analyzeResults()" class="flex-1 sm:flex-none bg-[#556b2f] hover:bg-[#415224] text-white font-bold px-8 py-3 rounded-xl text-sm transition-all shadow-sm">
+                        診断結果を表示する <i class="fa-solid fa-calculator ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 診断結果画面 -->
+        <div id="result-view" class="hidden space-y-6 transition-all duration-300">
+            
+            <!-- 総合不足度・危険ランクカード -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-[#e6e4de] custom-shadow">
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-[#f0eee7]">
+                    <div>
+                        <span class="text-xs font-bold text-[#556b2f] uppercase tracking-wider">Analysis Result</span>
+                        <h2 class="text-xl md:text-2xl font-bold text-[#1b2218]">ミネラル不足度 診断結果</h2>
+                    </div>
+                    <button onclick="resetDiagnosis()" class="text-xs bg-[#f4f6f0] hover:bg-[#eaf0df] text-[#556b2f] font-bold px-4 py-2 rounded-xl border border-[#e2e6db] transition-all">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> 再び診断する
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-6 items-center">
+                    <!-- 左：不足度サークルゲージ -->
+                    <div class="md:col-span-5 flex flex-col items-center justify-center py-4 border-b md:border-b-0 md:border-r border-[#f0eee7]">
+                        <span class="text-xs text-[#6e7868] mb-2 font-medium">あなたの推定ミネラル不足度</span>
+                        <div class="relative w-36 h-36 flex items-center justify-center">
+                            <!-- 円形ゲージ背景 -->
+                            <svg class="absolute w-full h-full transform -rotate-90">
+                                <circle cx="72" cy="72" r="64" stroke="#f4f3ee" stroke-width="12" fill="transparent" />
+                                <circle id="result-circle" cx="72" cy="72" r="64" stroke="#556b2f" stroke-width="12" fill="transparent" stroke-dasharray="402" stroke-dashoffset="402" class="transition-all duration-1000 ease-out" />
+                            </svg>
+                            <div class="text-center">
+                                <span id="result-percent" class="text-3xl md:text-4xl font-extrabold text-[#1b2218]">0</span><span class="text-sm font-bold text-[#1b2218] ml-0.5">%</span>
+                            </div>
+                        </div>
+                        <div id="rank-badge" class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold border">
+                            ランク判定中
+                        </div>
+                    </div>
+
+                    <!-- 右：ランク判定メッセージ -->
+                    <div class="md:col-span-7 space-y-4">
+                        <h4 class="text-lg font-bold text-[#1b2218]">総合評価</h4>
+                        <p id="rank-message" class="text-sm text-[#5c6655] leading-relaxed">
+                            判定メッセージがここに入ります。
+                        </p>
+                        <div class="p-4 rounded-xl bg-[#faf9f6] border border-[#ecebe6] text-xs text-[#6e7868] leading-normal space-y-1">
+                            <span class="font-bold text-[#2c3527] block mb-1">【判定基準について】</span>
+                            <p>・0〜30%：安全圏（目立ったサインなし）</p>
+                            <p>・31〜70%：黄色信号（隠れミネラル不足の疑い）</p>
+                            <p>・71〜100%：赤信号（深刻な不足リスク・要見直し）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 特に不足している可能性のあるミネラル (上位2種類) -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-[#e6e4de] custom-shadow">
+                <div class="mb-6 pb-4 border-b border-[#f0eee7]">
+                    <span class="text-xs font-bold text-[#a67c1e] bg-[#fbf5e6] px-2.5 py-1 rounded-full border border-[#f4e6ca]">Target Mineral</span>
+                    <h3 class="text-lg md:text-xl font-bold text-[#1b2218] mt-3">特に不足している可能性がある上位2大ミネラル</h3>
+                    <p class="text-xs text-[#6e7868] mt-1">回答傾向から、もっともポイントが高かったミネラルと推奨食事改善案です。</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6" id="top-minerals-container">
+                    <!-- 動的に上位2つのミネラル詳細を表示 -->
+                </div>
+            </div>
+
+            <!-- 8大ミネラル全体の詳細ポイント一覧 -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-[#e6e4de] custom-shadow">
+                <h3 class="text-base font-bold text-[#1b2218] mb-4 flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-simple text-[#556b2f]"></i> 8大ミネラルの不足シグナルポイント一覧
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="all-minerals-chart">
+                    <!-- 各ミネラルの不足ポイント進捗バーを動的描画 -->
+                </div>
+                <p class="text-[11px] text-[#8e9888] mt-4">
+                    ※ポイントは、チェックされた不調サインや食習慣の中に、該当ミネラルを消費・欠乏させる要因がどれだけ含まれていたかを表す相対指標です。
+                </p>
+            </div>
+
+            <!-- 食育講師からのアドバイス＆ライフスタイルの改善ポイント -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-[#e6e4de] custom-shadow">
+                <h3 class="text-lg font-bold text-[#1b2218] mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-[#556b2f]"></i> 隠れミネラル不足を防ぐ3大食育メソッド
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-[#f4f6f0] border border-[#e2e6db] flex items-center justify-center text-lg text-[#556b2f] font-bold">1</div>
+                        <h4 class="font-bold text-sm text-[#1b2218]">加工食品や惣菜の頻度を減らす</h4>
+                        <p class="text-xs text-[#5c6655] leading-relaxed">
+                            インスタント食品や精製された穀物、加工食品に含まれる添加物（リン酸塩など）は、ミネラルと結合して体外への排出を促してしまう性質があります。できる限り素材に近いものを食べる機会を増やしましょう。
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-[#f4f6f0] border border-[#e2e6db] flex items-center justify-center text-lg text-[#556b2f] font-bold">2</div>
+                        <h4 class="font-bold text-sm text-[#1b2218]">「まごわやさしい」の意識</h4>
+                        <p class="text-xs text-[#5c6655] leading-relaxed">
+                            和食の基本食材「ま（豆）、ご（胡麻）、わ（海藻）、や（野菜）、さ（魚）、し（椎茸・キノコ）、い（芋）」には、今回診断した 8大ミネラルが驚くほどバランスよく含まれています。
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-[#f4f6f0] border border-[#e2e6db] flex items-center justify-center text-lg text-[#556b2f] font-bold">3</div>
+                        <h4 class="font-bold text-sm text-[#1b2218]">ストレスとお酒による浪費を防ぐ</h4>
+                        <p class="text-xs text-[#5c6655] leading-relaxed">
+                            強いストレスを感じたり、大量のアルコールを摂取すると、体内のマグネシウムや亜鉛が代謝のために大量消費され、尿として排出されてしまいます。十分な休養をあわせて心がけましょう。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-[#e6e4de] py-10 text-center text-[#8e9888] text-xs">
+        <div class="max-w-4xl mx-auto px-4 space-y-2">
+            <p class="font-semibold text-[#6e7868]">&copy; 隠れミネラル不足診断 All Rights Reserved.</p>
+            <p class="max-w-xl mx-auto leading-relaxed">
+                本アプリで提供される診断結果や食育アドバイスは、健康づくりのヒントとしてお役立ていただくための簡易セルフチェックです。特定の疾患を診断・治療する目的のものではありません。著しい不調がある場合は、速やかに医療機関にご相談ください。
+            </p>
+        </div>
+    </footer>
+
+    <!-- 診断アプリ駆動スクリプト -->
+    <script>
+        // 1. 8大ミネラル定義データ
+        const mineralMaster = {
+            ca: {
+                name: "カルシウム (Ca)",
+                description: "骨や歯の主要素だけでなく、関節の健康維持、筋肉の収縮、神経系の過敏を鎮めるイライラ制御に重要です。ストレスが強くなると消耗しやすくなります。",
+                signs: "関節痛、イライラ、動悸、高血圧、ストレス時の消耗",
+                foods: "干しエビ、小魚、木綿豆腐、厚揚げ、小松菜、すりごま、ヨーグルト",
+                advice: "ビタミンD（鮭やキノコ類）やマグネシウムと一緒にバランスよく摂取することで、骨への定着がグッと高まります。"
+            },
+            mg: {
+                name: "マグネシウム (Mg)",
+                description: "300種類以上の酵素反応に不可欠なミネラルの主役。ストレス、飲酒、運動で容易に不足し、イライラ、筋肉のつり、睡眠の質の低下に直接直結します。",
+                signs: "こむらがえり(足がつる)、不整脈、無気力、疲れやすい、集中力低下、神経過敏、不安、不眠、落ち込みやすい、痩せにくい、お酒・ストレスによる消耗",
+                foods: "アーモンド、カシューナッツ、豆腐、納豆、ワカメ、ひじき、玄米、にがり",
+                advice: "精製された白い砂糖や白米、過度な飲酒を控えることが、マグネシウムを体内にキープする最大の秘訣です。"
+            },
+            k: {
+                name: "カリウム (K)",
+                description: "細胞の内液に存在し、塩分（ナトリウム）を調節して血圧や水分量を良好にコントロール。野菜不足により顕著に減少します。",
+                signs: "不整脈、高血圧、筋力の低下、野菜不足による欠乏",
+                foods: "アボカド、バナナ、ほうれん草、さつまいも、里芋、納豆、とろろ昆布",
+                advice: "水に溶け出しやすいため、スープにして丸ごと汁を飲むか、生のまま野菜サラダや果物を食べるのが効率的です。"
+            },
+            fe: {
+                name: "鉄 (Fe)",
+                description: "赤血球（ヘモグロビン）を構成して全身へ酸素を運ぶ要。不足すると慢性的な酸欠状態となり、疲労やだるさ、不安感、睡眠障害、頭痛を招きます。",
+                signs: "鉄欠乏性貧血、慢性疲労、疲れやすい、集中力低下、認知機能低下、免疫の低下、眠れない、息切れ、不安、頭痛、痩せにくい、運動による消耗",
+                foods: "豚レバー、鶏レバー、アサリ、赤身の牛肉、カツオ、ほうれん草、小松菜",
+                advice: "お肉や魚などの「ヘム鉄」は吸収が良いですが、野菜の「非ヘム鉄」はビタミンCと一緒に摂ることで吸収率を高めることができます。"
+            },
+            zn: {
+                name: "亜鉛 (Zn)",
+                description: "タンパク質やDNAの合成、肌や粘膜の新陳代謝、味覚の維持を担う細胞活性に必須。汗、アルコール、強いストレスで極端に流出・消費されます。",
+                signs: "皮膚炎、傷が治りにくい、味覚障害(味が薄く感じる)、免疫力低下、運動・お酒・ストレスによる消耗",
+                foods: "生牡蠣、ビーフ(赤身)、豚レバー、卵黄、カシューナッツ、カボチャの種",
+                advice: "加工食品に含まれる添加物は亜鉛の吸収を阻害します。手作りの割合を少しずつ増やしていきましょう。"
+            },
+            cu: {
+                name: "銅 (Cu)",
+                description: "鉄の利用をサポートし、血液を生成するために不可欠な超微量ミネラル。血管や骨、結合組織を丈夫に保つためにも役立っています。",
+                signs: "貧血、動脈硬化、倦怠感、疲れやすい",
+                foods: "イカ、タコ、カシューナッツ、ココア、レバー、大豆製品",
+                advice: "亜鉛を極端にサプリメントなどで大量摂取すると、銅の吸収が抑制されるため、天然の食品からバランスよく摂ることが推奨されます。"
+            },
+            mn: {
+                name: "マンガン (Mn)",
+                description: "エネルギー代謝をスムーズにし、骨の形成を助ける働きがあるほか、抗酸化システムに不可欠。脳の正常な働き（記憶や集中力）に関わります。",
+                signs: "記憶力低下、生殖機能の低下、集中力低下",
+                foods: "玄米、全粒粉小麦、生姜、煎茶、栗、落花生、大豆",
+                advice: "普段の主食を、白米から玄米や五穀米、全粒粉パンに変えるだけで、マンガンは自然に十分に摂取できるようになります。"
+            },
+            se: {
+                name: "セレン (Se)",
+                description: "ビタミンEの数十倍とも言われる超強力な抗酸化作用を持ち、体の細胞や血管の老化（酸化）を強く抑えます。心臓の機能を助ける重要ミネラルです。",
+                signs: "老化、不整脈、動悸",
+                foods: "カツオ、マグロ、イワシ、カキ、卵、牛肉、玉ねぎ",
+                advice: "日本の通常の食生活では不足しにくいミネラルですが、魚介類を食べる頻度が低い方は意識的に摂取するとアンチエイジングに最適です。"
+            }
+        };
+
+        // 2. 質問リスト (設計仕様に沿った構成)
+        const questionsList = {
+            body: [
+                { id: "b1", text: "関節痛がある", minerals: ["ca"] },
+                { id: "b2", text: "動悸・不整脈が気になる", minerals: ["ca", "mg", "k", "se"] },
+                { id: "b3", text: "血圧が高めである", minerals: ["ca", "k"] },
+                { id: "b4", text: "足がつる(こむらがえり)ことがある", minerals: ["mg"] },
+                { id: "b5", text: "疲れやすい・慢性疲労・倦怠感がある", minerals: ["mg", "fe", "cu"] },
+                { id: "b6", text: "皮膚炎・肌荒れ・傷が治りにくいと感じる", minerals: ["zn"] },
+                { id: "b7", text: "味がいつもより薄く感じることがある(味覚障害)", minerals: ["zn"] },
+                { id: "b8", text: "少しの動作で息切れがしやすい", minerals: ["fe"] },
+                { id: "b9", text: "定期的に頭痛が起きる", minerals: ["fe"] },
+                { id: "b10", text: "食事制限などをしても、なかなか痩せにくい", minerals: ["mg", "fe"] }
+            ],
+            mind: [
+                { id: "m1", text: "ささいなことでイライラしやすい", minerals: ["ca", "mg"] },
+                { id: "m2", text: "無気力・やる気が出ない・落ち込みやすい", minerals: ["mg"] },
+                { id: "m3", text: "不安感や心配に駆られやすい", minerals: ["mg", "fe"] },
+                { id: "m4", text: "集中力や記憶力が最近低下していると感じる", minerals: ["mg", "fe", "mn"] },
+                { id: "m5", text: "よく眠れない、寝付きが悪い、不眠気味である", minerals: ["mg", "fe"] }
+            ],
+            lifestyle: [
+                { id: "l1", text: "外食や、スーパーのお惣菜を買って食べることが多い", minerals: ["ca", "mg", "k", "fe", "zn", "cu", "mn", "se"] },
+                { id: "l2", text: "レトルト食品やカップ麺などの加工食品をよく食べる", minerals: ["ca", "mg", "k", "fe", "zn", "cu", "mn", "se"] },
+                { id: "l3", text: "朝食を食べずに抜いてしまうことが多い", minerals: ["ca", "mg", "k", "fe", "zn", "cu", "mn", "se"] },
+                { id: "l4", text: "自分で野菜を調理して食べることがあまりない", minerals: ["k", "mg"] },
+                { id: "l5", text: "汗をたくさんかくような運動を習慣的にしている", minerals: ["mg", "fe", "zn"] },
+                { id: "l6", text: "日常生活で強いストレスを感じることが多い", minerals: ["ca", "mg", "zn"] },
+                { id: "l7", text: "お酒（アルコール）を頻繁、または多めに飲む", minerals: ["mg", "zn"] },
+                { id: "l8", text: "そばよりうどんを好んで食べることが多い", minerals: ["mg", "mn"] },
+                { id: "l9", text: "玄米や雑穀ごはんより、白米を食べることが多い", minerals: ["mg", "fe", "zn", "mn", "cu"] },
+                { id: "l10", text: "「ノンシュガー」や「カロリーゼロ」と書かれたものを選びがちである", minerals: ["ca", "mg", "zn"] }
+            ]
+        };
+
+        // 3. アプリケーションの初期化と描画
+        document.addEventListener("DOMContentLoaded", () => {
+            renderQuestions();
+            setupCounterListener();
+        });
+
+        // 質問チェックボックスを動的に生成
+        function renderQuestions() {
+            const categories = ["body", "mind", "lifestyle"];
+            categories.forEach(category => {
+                const container = document.getElementById(`content-${category}`);
+                container.innerHTML = "";
+                
+                questionsList[category].forEach(q => {
+                    const itemHtml = `
+                        <label class="flex items-start gap-3.5 p-4 rounded-xl border border-[#ecebe6] bg-[#faf9f6] hover:bg-[#f4f6f0] hover:border-[#ccd4c3] transition-all cursor-pointer select-none">
+                            <input type="checkbox" name="mineral_q" value="${q.id}" data-minerals="${q.minerals.join(',')}" class="w-5 h-5 rounded border-[#c5cbbd] text-[#556b2f] focus:ring-[#556b2f] shrink-0 mt-0.5">
+                            <span class="text-sm font-medium text-[#2c3527]">${q.text}</span>
+                        </label>
+                    `;
+                    container.insertAdjacentHTML("beforeend", itemHtml);
+                });
+            });
+        }
+
+        // 選択中のチェック数をリアルタイム集計するイベント
+        function setupCounterListener() {
+            const form = document.getElementById("diagnosis-form");
+            form.addEventListener("change", () => {
+                const checkedCount = form.querySelectorAll('input[name="mineral_q"]:checked').length;
+                document.getElementById("check-counter").innerText = checkedCount;
+            });
+        }
+
+        // タブ切り替え制御
+        function switchTab(target) {
+            const tabs = ["body", "mind", "lifestyle"];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                const content = document.getElementById(`content-${tab}`);
+                if (tab === target) {
+                    btn.classList.add("custom-active-tab", "border-[#556b2f]");
+                    btn.classList.remove("text-[#6e7868]");
+                    content.classList.remove("hidden");
+                } else {
+                    btn.classList.remove("custom-active-tab", "border-[#556b2f]");
+                    btn.classList.add("text-[#6e7868]");
+                    content.classList.add("hidden");
+                }
+            });
+        }
+
+        // 診断開始
+        function startDiagnosis() {
+            document.getElementById("welcome-view").classList.add("hidden");
+            document.getElementById("diagnosis-view").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // やり直す / リセット
+        function resetDiagnosis() {
+            const form = document.getElementById("diagnosis-form");
+            form.reset();
+            document.getElementById("check-counter").innerText = "0";
+            
+            document.getElementById("result-view").classList.add("hidden");
+            document.getElementById("diagnosis-view").classList.remove("hidden");
+            document.getElementById("welcome-view").classList.add("hidden");
+            switchTab("body");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 結果分析
+        function analyzeResults() {
+            const checkedBoxes = document.querySelectorAll('input[name="mineral_q"]:checked');
+            const checkedCount = checkedBoxes.length;
+
+            // 1. 不足度のパーセンテージ算出
+            // 計算式: 不足度 = Min((チェック総数 / 15) * 100, 100)
+            const rawPercent = (checkedCount / 15) * 100;
+            const deficitPercent = Math.min(Math.round(rawPercent), 100);
+
+            // 2. ミネラルごとのポイント集計
+            // すべてのミネラルのカウンタを初期化
+            const mineralScores = { ca: 0, mg: 0, k: 0, fe: 0, zn: 0, cu: 0, mn: 0, se: 0 };
+            
+            checkedBoxes.forEach(box => {
+                const minerals = box.getAttribute("data-minerals").split(",");
+                minerals.forEach(m => {
+                    if (mineralScores[m] !== undefined) {
+                        mineralScores[m]++;
+                    }
+                });
+            });
+
+            // 3. 表示の切り替え
+            document.getElementById("diagnosis-view").classList.add("hidden");
+            document.getElementById("result-view").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            // サークルゲージアニメーション＆数値反映
+            animateCircle(deficitPercent);
+
+            // 4. ランク判定とメッセージの出力
+            renderRankInfo(deficitPercent);
+
+            // 5. 特に不足しているミネラル(上位2種類)の算出
+            const sortedMinerals = Object.keys(mineralScores).map(key => {
+                return { key: key, score: mineralScores[key] };
+            }).sort((a, b) => b.score - a.score);
+
+            const top2 = sortedMinerals.slice(0, 2);
+            renderTopMinerals(top2, mineralScores);
+
+            // 6. 全ミネラルの不足ポイント進捗バーを全描画
+            renderAllMineralsChart(mineralScores);
+        }
+
+        // 円形ゲージのSVGアニメーション
+        function animateCircle(targetPercent) {
+            const circle = document.getElementById("result-circle");
+            const percentText = document.getElementById("result-percent");
+            const radius = 64;
+            const circumference = 2 * Math.PI * radius; // 402.12
+            
+            // stroke-dashoffset の計算
+            const offset = circumference - (targetPercent / 100) * circumference;
+            circle.style.strokeDasharray = circumference;
+            circle.style.strokeDashoffset = circumference; // 初期位置
+
+            // 数値のカウントアップ
+            let current = 0;
+            const duration = 1000;
+            const stepTime = 15;
+            const steps = duration / stepTime;
+            const increment = targetPercent / steps;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= targetPercent) {
+                    percentText.innerText = targetPercent;
+                    circle.style.strokeDashoffset = offset;
+                    clearInterval(timer);
+                } else {
+                    percentText.innerText = Math.floor(current);
+                }
+            }, stepTime);
+        }
+
+        // ランク判定メッセージの作成
+        function renderRankInfo(percent) {
+            const badge = document.getElementById("rank-badge");
+            const msgEl = document.getElementById("rank-message");
+
+            if (percent >= 0 && percent <= 30) {
+                badge.innerText = "安全圏 【低リスク】";
+                badge.className = "mt-4 px-4 py-1.5 rounded-full text-xs font-bold border border-[#bcd49b] bg-[#f4fbf0] text-[#415224]";
+                msgEl.innerHTML = `
+                    <strong class="text-[#415224] text-base block mb-1">現在のところ、目立ったミネラル不足のサインはありません。</strong>
+                    普段から食事バランスに気を使われているか、心身のバイタリティが十分に保たれています。この素晴らしいコンディションを維持するために、今後も素材を意識した多様な食材摂取を大切にしていきましょう！
+                `;
+            } else if (percent >= 31 && percent <= 70) {
+                badge.innerText = "黄色信号 【隠れ不足の疑い】";
+                badge.className = "mt-4 px-4 py-1.5 rounded-full text-xs font-bold border border-[#e8d5a7] bg-[#fbf9e6] text-[#786128]";
+                msgEl.innerHTML = `
+                    <strong class="text-[#786128] text-base block mb-1">体や心からプチ不調のサインが出ています。</strong>
+                    知らず知らずのうちに、食生活の乱れ（外食、朝食抜き、加工食品の多用など）や日常的なストレス、飲酒などで一部の主要なミネラルが浪費されている可能性があります。まずは不足リスクが高いと判定されたミネラルを意識的に食事にプラスしてみましょう。
+                `;
+            } else {
+                badge.innerText = "赤信号 【深刻な不足リスク】";
+                badge.className = "mt-4 px-4 py-1.5 rounded-full text-xs font-bold border border-[#f0b1b1] bg-[#fdf2f2] text-[#9b2a2a]";
+                msgEl.innerHTML = `
+                    <strong class="text-[#9b2a2a] text-base block mb-1">多くの不調サインが重なっています。</strong>
+                    慢性的なミネラル不足、または不純物による吸収の阻害が起こりやすいライフスタイルに陥っている可能性が極めて高いです。心身の不調を根本から取り除くためにも、今日から自炊での「まごわやさしい」の習慣を取り入れ、食生活を本格的に見真似す必要があります。
+                `;
+            }
+        }
+
+        // 上位2つの不足ミネラル詳細をHTMLへ展開
+        function renderTopMinerals(top2, mineralScores) {
+            const container = document.getElementById("top-minerals-container");
+            container.innerHTML = "";
+
+            top2.forEach((item, index) => {
+                const data = mineralMaster[item.key];
+                const score = item.score;
+                
+                // バッジカラー
+                const rankColor = index === 0 
+                    ? "bg-[#fbe8e8] text-[#9b2a2a] border-[#f5cccc]" 
+                    : "bg-[#fbf3e6] text-[#a67c1e] border-[#f4e2ca]";
+                
+                const rankNo = index === 0 ? "第1位" : "第2位";
+
+                const html = `
+                    <div class="rounded-2xl border border-[#e6e4de] bg-[#faf9f6] p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-[#e6e4de]/60 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${rankColor}">${rankNo}</span>
+                                <h4 class="font-bold text-base text-[#1b2218]">${data.name}</h4>
+                            </div>
+                            <span class="text-xs text-[#6e7868] font-medium">関連サイン検知: <strong class="text-sm font-extrabold text-[#2c3527] ml-0.5">${score}</strong>個</span>
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-bold text-[#6e7868] block">【ミネラルの役割・体への影響】</span>
+                            <p class="text-xs text-[#5c6655] leading-relaxed">${data.description}</p>
+                        </div>
+
+                        <div class="space-y-1 bg-white p-3 rounded-xl border border-[#ecebe6]">
+                            <span class="text-[11px] font-bold text-[#6e7868] flex items-center gap-1">
+                                <i class="fa-solid fa-triangle-exclamation text-[#d97706]"></i> 不足時に現れやすいサイン
+                            </span>
+                            <p class="text-xs text-[#5c6655] leading-relaxed">${data.signs}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3.5 pt-1">
+                            <div class="p-3 rounded-xl bg-[#f4f6f0] border border-[#e2e6db] space-y-1">
+                                <span class="text-[11px] font-bold text-[#556b2f] block">🥬 食育講師が推奨する食材</span>
+                                <p class="text-xs font-bold text-[#2c3527]">${data.foods}</p>
+                            </div>
+                            <div class="space-y-1 pl-1">
+                                <span class="text-[11px] font-bold text-[#6e7868] block">💡 効果的な摂り方ポイント</span>
+                                <p class="text-xs text-[#5c6655] leading-relaxed">${data.advice}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML("beforeend", html);
+            });
+        }
+
+        // 8大ミネラルのポイント一覧を視覚化（プログレスバー）
+        function renderAllMineralsChart(scores) {
+            const chartContainer = document.getElementById("all-minerals-chart");
+            chartContainer.innerHTML = "";
+
+            // 各ミネラル最大検出可能数を、質問設計から手動マッピング(全ミネラルに影響する習慣を含む)
+            // 分母を固定し、視覚的な進行度合い（不足注意度）を表現
+            const maxCounts = {
+                ca: 9, // 3(体・心) + 3(全習慣) + 2(習慣Ca) + 1(l10) = 9
+                mg: 19, // 症状・精神・全習慣で最も出現頻度が高い
+                k: 9,
+                fe: 13,
+                zn: 12,
+                cu: 7,
+                mn: 7,
+                se: 5
+            };
+
+            Object.keys(scores).forEach(key => {
+                const score = scores[key];
+                const max = maxCounts[key] || 10;
+                // 最大を超えることは原則ないが、念のためMax値制限
+                const pct = Math.min(Math.round((score / max) * 100), 100);
+                const data = mineralMaster[key];
+
+                // バーの色調整（危険度に応じたカラー変化）
+                let barColor = "bg-[#bcd49b]"; // 通常
+                if (pct >= 70) {
+                    barColor = "bg-[#ea8888]"; // 危険
+                } else if (pct >= 40) {
+                    barColor = "bg-[#edd68c]"; // 注意
+                }
+
+                const itemHtml = `
+                    <div class="bg-[#faf9f6] border border-[#ecebe6] rounded-xl p-3 flex items-center justify-between gap-4">
+                        <div class="w-28 shrink-0">
+                            <span class="text-xs font-bold text-[#1b2218] block leading-none">${data.name.split(' ')[0]}</span>
+                            <span class="text-[9px] text-[#8e9888]">${data.name.split(' ')[1] || ""}</span>
+                        </div>
+                        <div class="flex-1 space-y-1">
+                            <div class="flex justify-between items-center text-[10px]">
+                                <span class="text-[#6e7868]">検知度: ${score}</span>
+                                <span class="font-bold text-[#2c3527]">${pct}%</span>
+                            </div>
+                            <div class="w-full bg-[#f0eee7] rounded-full h-2 overflow-hidden">
+                                <div class="h-full ${barColor} rounded-full transition-all duration-1000" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chartContainer.insertAdjacentHTML("beforeend", itemHtml);
+            });
+        }
+    </script>
+</body>
+</html>
